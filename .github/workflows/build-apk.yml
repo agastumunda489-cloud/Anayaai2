@@ -15,7 +15,12 @@ jobs:
           gradle-version: 9.3.1
       - run: gradle assembleDebug
         working-directory: project
+      - run: |
+          mkdir out
+          find . -name "*.apk" -not -path "./out/*" -exec cp {} out/ \;
+          ls -l out
       - uses: actions/upload-artifact@v4
         with:
           name: anaya-apk
-          path: project/app/build/outputs/apk/debug/*.apk.github/workflows/build-apk.yml
+          path: out/*.apk
+          if-no-files-found: error
